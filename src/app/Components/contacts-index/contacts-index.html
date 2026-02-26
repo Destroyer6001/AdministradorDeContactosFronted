@@ -1,0 +1,62 @@
+<mat-card appearance="outlined">
+  <mat-card-header class="header">
+    <mat-card-title>Administrador de contactos</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if(isLoading)
+    {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <div class="table-container mat-elevation-z8">
+      <div class="search-add-container">
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>Buscar</mat-label>
+          <input matInput (keyup)="ApplyFilter($event)" #input>
+          <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+        <button mat-icon-button class="add-button-icon" (click)="OpenDialog(0)" matTooltip="Agregar nuevo contacto" color="primary">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <div style="overflow-y: auto; height: 300px">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Id</th>
+            <td mat-cell *matCellDef="let row">{{row.id}}</td>
+          </ng-container>
+          <ng-container matColumnDef="fullname">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+            <td mat-cell *matCellDef="let row">{{row.fullname}}</td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let row">{{row.email}}</td>
+          </ng-container>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Edad</th>
+            <td mat-cell *matCellDef="let row">{{row.age}}</td>
+          </ng-container>
+          <ng-container matColumnDef="document_number">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Identificacion</th>
+            <td mat-cell *matCellDef="let row">{{row.document_number}}</td>
+          </ng-container>
+          <ng-container matColumnDef="entity_name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Entidad</th>
+            <td mat-cell *matCellDef="let row">{{row.entity_name}}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Acciones</th>
+            <td mat-cell *matCellDef="let row">
+              <mat-icon class="btnEdit" (click)="OpenDialog(row.id)" matTooltip="editar">edit</mat-icon>
+              <mat-icon class="btnDelete" (click)="ConfirmDeleteEntity(row.id)" matTooltip="eliminar">delete</mat-icon>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns sticky:true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of contacts"></mat-paginator>
+    </div>
+  </mat-card-content>
+</mat-card>

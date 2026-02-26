@@ -1,0 +1,31 @@
+<mat-toolbar class="toolbar">
+  <button mat-icon-button (click)="sidenav.toggle()" class="menu-button" aria-label="Menu button">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="brand-name">Sistema de contactos</span>
+  <span class="example-spacer"></span>
+</mat-toolbar>
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" class="sidenav" [opened]="isSideNavOpen">
+    <div class="sidenav-header">
+      <h3>Menu De Navegacion</h3>
+    </div>
+    <mat-nav-list>
+      <mat-list-item class="listItem" (click)="redirectLink('/entities'); sidenav.close()">
+        <mat-icon matListItemIcon>business</mat-icon>
+        <span matListItemTitle>Entidades</span>
+      </mat-list-item>
+
+      <mat-list-item class="listItem" (click)="redirectLink('/contacts'); sidenav.close()">
+        <mat-icon matListItemIcon>contacts</mat-icon>
+        <span matListItemTitle>Contactos</span>
+      </mat-list-item>
+
+      <mat-divider></mat-divider>
+
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content class="content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

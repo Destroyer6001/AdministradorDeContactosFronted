@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>{{title}} contacto</h2>
+
+<form [formGroup]="formContact" (ngSubmit)="SaveChanges()">
+  <mat-dialog-content>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Nombres</mat-label>
+          <input matInput formControlName="firstname" placeholder="Ingrese sus nombres">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Apellidos</mat-label>
+          <input matInput formControlName="lastname" placeholder="Ingrese sus apellidos">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Edad</mat-label>
+          <input matInput formControlName="age" placeholder="Ingrese su edad">
+        </mat-form-field>
+      </div>
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Documento de identidad</mat-label>
+          <input matInput formControlName="documentNumber" placeholder="Ingrese su documento de identidad">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" placeholder="Ingrese su correo electronico">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullwidth">
+          <mat-label>Entidad</mat-label>
+          <mat-select formControlName="entityId">
+            <mat-option [value]="0">Seleccione una entidad</mat-option>
+            @for(entity of entities; track entity.id)
+            {
+              <mat-option [value]="entity.id">{{entity.name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton mat-dialog-close (click)="CloseModal()">Cancelar</button>
+    <button matButton type="submit" cdkFocusInitial>Guardar Cambios</button>
+  </mat-dialog-actions>
+</form>

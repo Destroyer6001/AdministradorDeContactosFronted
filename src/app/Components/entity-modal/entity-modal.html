@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>{{title}} Entidad</h2>
+
+<form [formGroup]="entityForm" (ngSubmit)="SaveChanges()">
+  <mat-dialog-content>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullWidth">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="name" placeholder="Ingrese el nombre de la entidad">
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="column">
+        <mat-form-field appearance="outline" class="fullWidth">
+          <mat-label>Descripcion</mat-label>
+          <input matInput formControlName="description" placeholder="Ingrese la descripcion de la entidad">
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button matButton mat-dialog-close (click)="CloseDialog()">Cancelar</button>
+    <button matButton type="submit" cdkFocusInitial>Guardar Cambios</button>
+  </mat-dialog-actions>
+</form>
